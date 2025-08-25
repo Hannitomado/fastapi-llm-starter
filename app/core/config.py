@@ -3,8 +3,15 @@ from typing import Optional
 
 
 class Settings(BaseSettings):
+    ENV: str = "dev"
+    LLM_PROVIDER: str = "ollama"
+    LLM_MODEL: str = "llama3.1"
     OPENAI_API_KEY: Optional[str] = None
-    LITELLM_MODEL: str = "gpt-4o-mini"
+    LLM_BASE_URL: str = "http://localhost:11434"
+    DB_URL: str = "sqlite:///./local.db"
+    EMBEDDING_MODEL: str = "sentence-transformers/all-MiniLM-L6-v2"
+    LOG_LEVEL: str = "INFO"
+    VECTORSTORE_DIR: str = "data/chroma"
     # add any other config here with sensible defaults
 
     model_config = SettingsConfigDict(

@@ -5,7 +5,7 @@ from starlette.responses import Response
 from app.core.request_id import get_request_id, new_request_id, set_request_id
 
 
-class RequestIDMiddleware(BaseHTTPMiddleware):
+class RequestIdMiddleware(BaseHTTPMiddleware):
     """Middleware to assign a unique request ID to each incoming HTTP request."""
 
     header_name = "X-Request-ID"
