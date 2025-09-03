@@ -16,7 +16,7 @@ class ChatBody(BaseModel):
     messages: list[ChatMessage]
 
 
-@router.post("/v1/chat")
+@router.post("/chat")
 def chat(body: ChatBody):
     reply = llm_chat(body.system or "", [m.model_dump() for m in body.messages])
     return {"reply": reply}

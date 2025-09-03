@@ -12,6 +12,7 @@ class Settings(BaseSettings):
     EMBEDDING_MODEL: str = "sentence-transformers/all-MiniLM-L6-v2"
     LOG_LEVEL: str = "INFO"
     VECTORSTORE_DIR: str = "data/chroma"
+    RAG_API_KEY: str = "changeme"
     # add any other config here with sensible defaults
 
     model_config = SettingsConfigDict(

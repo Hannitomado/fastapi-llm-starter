@@ -6,4 +6,7 @@ def test_health():
     client = TestClient(app)
     r = client.get("/health")
     assert r.status_code == 200
-    assert r.json()["status"] == "ok"
+    data = r.json()
+    assert data["status"] == "ok"
+    assert "llm" in data
+    assert data["llm"] in ["up", "down"]
